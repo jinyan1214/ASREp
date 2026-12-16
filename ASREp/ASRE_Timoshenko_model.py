@@ -39,7 +39,7 @@ class ASRE_Timoshenko_model:
         The friction coefficient between soil and beam. Unit: unitless
     """
 
-    def __init__(self, nnode, meshX, meshY, meshZ, dfoot, bfoot, d_NA = 0, solver = 'elasto-plastic'):
+    def __init__(self, nnode, meshX, meshY, meshZ, dfoot, bfoot, solver = 'elasto-plastic'):
         """
         Constructs the beam with dimension properties.
 
@@ -70,7 +70,6 @@ class ASRE_Timoshenko_model:
         self.dfoot = dfoot
         self.bfoot = bfoot
         self.asre_dll = self._import_dll()
-        self.d_NA = d_NA
         self.solver = solver
 
     def _import_dll(self):
@@ -203,6 +202,8 @@ class ASRE_Timoshenko_model:
         q_foot : float
             The uniform weight applied on the beam. Unit: N/m (Weight along unit
             length in the longitudinal direction)
+        d_NA : float
+            The distance from beam neutural axis to ground. Unit: m
         """
         self.Eb = Eb
         self.EoverG = EoverG
